@@ -33,7 +33,7 @@
 
 ```mermaid
 flowchart TD
-    A["웹페이지 접속"] --> B["manifest.json 이 content.js / content.css 주입<br/>matches: all_urls"]
+    A["웹페이지 접속"] --> B["manifest.json 이 스크립트 주입<br/>matches: all_urls"]
     B --> C["translator-root DOM 생성<br/>플로팅 버튼 + 번역 박스"]
     C --> D{"사용자 동작"}
     D -->|"플로팅 버튼 클릭"| E["번역 박스 토글"]
@@ -41,13 +41,13 @@ flowchart TD
     E --> G{"탭 선택"}
     G -->|"개발자 정보 탭"| H["제작자 · 라이선스 안내 표시"]
     G -->|"화면 번역 탭"| I["번역 실행 버튼"]
-    F --> J["Google Translate 엔드포인트 호출<br/>sl=auto · tl=선택 언어"]
+    F --> J["Google 번역 호출<br/>sl=auto · tl=선택 언어"]
     J --> K["번역문을 박스에 표시<br/>상태: 번역 완료"]
-    I --> L["본문 텍스트 요소 수집<br/>p · span · h1~h4 · a · li · label · b · strong"]
+    I --> L["본문 텍스트 요소 수집<br/>p · span · h1~h4 · a · li · b"]
     L --> M{"이미 번역된 요소인가?<br/>조상에 번역 노드가 있는가?"}
     M -->|"예"| N["건너뛰기 (중복 제거)"]
     M -->|"아니오"| O["원문 길이 2~99자만 번역 요청"]
-    O --> P["span.live-translated-tag 삽입<br/>dataset.translated = true"]
+    O --> P["번역 span 삽입<br/>dataset.translated = true"]
     P --> Q["적용 개수 누적 → 상태 표시"]
     Q --> R["다시 누르면 삽입한 노드 전부 제거"]
 ```
